@@ -12,10 +12,67 @@ import mujoco
 import robocasa
 import robosuite
 import stretch_mujoco
+import stretch_mujoco.stretch_mujoco_simulator as simulator
 import stretch_mujoco_driver.stretch_mujoco_driver as driver
+from stretch_mujoco.mujoco_server import MujocoServer
+from stretch_mujoco.mujoco_server_passive import MujocoServerPassive
 
 
 PACKAGE_NAME = "cs685_fall26_materials"
+HEAD_ACTUATORS = ("head_pan", "head_tilt")
+
+
+def _start_head_angles(model):
+    angles = {}
+    for actuator in HEAD_ACTUATORS:
+        argument = f"start_{actuator}"
+        value = os.environ.get(f"CS685_{argument.upper()}", "model")
+        if value == "model":
+            continue
+        lower, upper = model.joint(f"joint_{actuator}").range
+        error = f"{argument} must be an angle between {lower:g} and {upper:g} radians or 'model'"
+        try:
+            angle = float(value)
+        except ValueError:
+            raise ValueError(error) from None
+        if not lower <= angle <= upper:
+            raise ValueError(error)
+        angles[actuator] = angle
+    return angles
+
+
+class _InitialHeadPose:
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._startup_head_targets = _start_head_angles(self.mjmodel)
+        for actuator, angle in self._startup_head_targets.items():
+            self.mjdata.joint(f"joint_{actuator}").qpos[0] = angle
+            self.mjdata.actuator(actuator).ctrl[0] = angle
+        mujoco.mj_forward(self.mjmodel, self.mjdata)
+
+    def push_command(self, command):
+        keyframe = command.keyframe
+        starting_home = (
+            self._startup_head_targets
+            and keyframe is not None
+            and keyframe.trigger
+            and keyframe.name == "home"
+        )
+        super().push_command(command)
+        if starting_home:
+            # Stretch sends home at startup. Keep the initial head targets for
+            # that command so later calls to home can use the model's keyframe.
+            for actuator, angle in self._startup_head_targets.items():
+                self.mjdata.actuator(actuator).ctrl[0] = angle
+            self._startup_head_targets.clear()
+
+
+class _HeadlessServer(_InitialHeadPose, MujocoServer):
+    pass
+
+
+class _PassiveViewerServer(_InitialHeadPose, MujocoServerPassive):
+    pass
 
 
 def _package_directory(module) -> Path:
@@ -103,11 +160,18 @@ def _load_large_house_model():
     c, s = math.cos(half_delta), math.sin(half_delta)
     quaternion[:] = [c * w - s * z, c * x - s * y, c * y + s * x, c * z + s * w]
     _apply_start_lift(model)
+    _start_head_angles(model)  # Validate the launch values before starting the simulator process.
     return model, xml, {}
 
 
 def main():
     driver.model_generation_wizard = lambda **_: _load_large_house_model()
+    if any(
+        os.environ.get(f"CS685_START_{actuator.upper()}", "model") != "model"
+        for actuator in HEAD_ACTUATORS
+    ):
+        simulator.MujocoServer = _HeadlessServer
+        simulator.MujocoServerPassive = _PassiveViewerServer
     driver.main()
 
 

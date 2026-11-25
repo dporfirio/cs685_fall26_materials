@@ -1,10 +1,9 @@
 """Launch milestone V in the large house environment."""
 
-import json
 import math
 
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, ExecuteProcess, GroupAction, IncludeLaunchDescription, SetEnvironmentVariable
+from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription, SetEnvironmentVariable
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import EnvironmentVariable, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.substitutions import FindPackageShare
@@ -15,6 +14,14 @@ def generate_launch_description():
         DeclareLaunchArgument(
             "start_lift_fraction", default_value="0.8",
             description="Initial lift travel fraction: 0 is bottom, 1 is top",
+        ),
+        DeclareLaunchArgument(
+            "start_head_pan", default_value=str(-math.pi / 2),
+            description="Initial head pan in radians, or 'model' for the default pose",
+        ),
+        DeclareLaunchArgument(
+            "start_head_tilt", default_value=str(-math.pi / 6),
+            description="Initial head tilt in radians, or 'model' for the default pose",
         ),
         DeclareLaunchArgument("start_x", default_value="3.0", description="Initial world x position in meters"),
         DeclareLaunchArgument("start_y", default_value="-1.0", description="Initial world y position in meters"),
@@ -30,6 +37,8 @@ def generate_launch_description():
             SetEnvironmentVariable(
                 "CS685_START_LIFT_FRACTION", LaunchConfiguration("start_lift_fraction")
             ),
+            SetEnvironmentVariable("CS685_START_HEAD_PAN", LaunchConfiguration("start_head_pan")),
+            SetEnvironmentVariable("CS685_START_HEAD_TILT", LaunchConfiguration("start_head_tilt")),
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(
                     PathJoinSubstitution([
@@ -44,26 +53,6 @@ def generate_launch_description():
                     "start_yaw": LaunchConfiguration("start_yaw"),
                     "mode": "position",
                 }.items(),
-            ),
-            # The CLI waits for the driver's action server, which is created
-            # after simulator startup and homing. Other launches keep their
-            # existing head pose, and no timing delay is needed here.
-            ExecuteProcess(
-                cmd=[
-                    "ros2", "action", "send_goal",
-                    "/stretch_controller/follow_joint_trajectory",
-                    "control_msgs/action/FollowJointTrajectory",
-                    json.dumps({
-                        "trajectory": {
-                            "joint_names": ["joint_head_pan", "joint_head_tilt"],
-                            "points": [{
-                                "positions": [-math.pi / 2, -math.pi / 6],
-                                "time_from_start": {"sec": 2, "nanosec": 0},
-                            }],
-                        },
-                    }),
-                ],
-                output="screen",
             ),
         ]),
     ])
