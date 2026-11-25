@@ -14,6 +14,7 @@ import robosuite
 import stretch_mujoco
 import stretch_mujoco.stretch_mujoco_simulator as simulator
 import stretch_mujoco_driver.stretch_mujoco_driver as driver
+from stretch_mujoco.enums.actuators import Actuators
 from stretch_mujoco.mujoco_server import MujocoServer
 from stretch_mujoco.mujoco_server_passive import MujocoServerPassive
 
@@ -73,6 +74,17 @@ class _HeadlessServer(_InitialHeadPose, MujocoServer):
 
 class _PassiveViewerServer(_InitialHeadPose, MujocoServerPassive):
     pass
+
+
+class _LargeHouseSimulator(simulator.StretchMujocoSimulator):
+    def wait_while_is_moving(self, actuator, *args, **kwargs):
+        if isinstance(actuator, str):
+            actuator = Actuators[actuator]
+        # The ROS trajectory server checks both wheels even for arm-only goals.
+        # MuJoCo's position-based wait does not support wheel velocity actuators.
+        if actuator in (Actuators.left_wheel_vel, Actuators.right_wheel_vel):
+            return True
+        return super().wait_while_is_moving(actuator, *args, **kwargs)
 
 
 def _package_directory(module) -> Path:
@@ -166,6 +178,7 @@ def _load_large_house_model():
 
 def main():
     driver.model_generation_wizard = lambda **_: _load_large_house_model()
+    driver.StretchMujocoSimulator = _LargeHouseSimulator
     if any(
         os.environ.get(f"CS685_START_{actuator.upper()}", "model") != "model"
         for actuator in HEAD_ACTUATORS
