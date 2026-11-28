@@ -12,6 +12,10 @@ from launch_ros.substitutions import FindPackageShare
 def generate_launch_description():
     start_arguments = [
         DeclareLaunchArgument(
+            "minimal", default_value="false", choices=["true", "false"],
+            description="Load only the kitchen counter, floor, and robot",
+        ),
+        DeclareLaunchArgument(
             "start_lift_fraction", default_value="0.8",
             description="Initial lift travel fraction: 0 is bottom, 1 is top",
         ),
@@ -34,6 +38,7 @@ def generate_launch_description():
                 "RMW_IMPLEMENTATION",
                 EnvironmentVariable("RMW_IMPLEMENTATION", default_value="rmw_cyclonedds_cpp"),
             ),
+            SetEnvironmentVariable("CS685_LARGE_HOUSE_MINIMAL", LaunchConfiguration("minimal")),
             SetEnvironmentVariable(
                 "CS685_START_LIFT_FRACTION", LaunchConfiguration("start_lift_fraction")
             ),

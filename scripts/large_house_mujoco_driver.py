@@ -134,11 +134,13 @@ def _apply_start_lift(model):
 
 
 def _load_large_house_model():
+    minimal = os.environ.get("CS685_LARGE_HOUSE_MINIMAL") == "true"
+    scene_filename = "large_house_minimal.xml" if minimal else "large_house.xml"
     scene_path = (
         Path(get_package_share_directory(PACKAGE_NAME))
         / "casas"
         / "large_house"
-        / "large_house.xml"
+        / scene_filename
     )
     root = ET.parse(scene_path).getroot()
     for element in root.iter():
