@@ -1,0 +1,151 @@
+<mujoco model="minimal large house kitchen">
+  <include file="stretch_mujoco/models/stretch.xml"/>
+  <compiler angle="radian" assetdir="stretch_mujoco/models/assets"/>
+
+  <statistic center="2.2 -1 0.6" extent="3"/>
+  <visual>
+    <map znear="0.001"/>
+  </visual>
+
+  <asset>
+    <texture name="kitchen_tile" type="2d" file="robocasa/models/assets/textures/tiles/flower_ceramic.png"/>
+    <texture name="counter_marble" type="2d" file="robocasa/models/assets/textures/marble/marble_5.png"/>
+    <texture name="counter_blue" type="cube" file="robocasa/models/assets/textures/flat/dark_blue.png"/>
+    <texture type="2d" name="obj_image0" file="robocasa/models/assets/objects/objaverse/jam/jam_2/visual/image0.png" />
+    <material name="kitchen_floor" texture="kitchen_tile" texuniform="true" texrepeat="1.5 1.5"/>
+    <material name="counter_top" texture="counter_marble" texuniform="true" texrepeat="3 3"
+              shininess="0.1" reflectance="0.1"/>
+    <material name="counter_base" texture="counter_blue" shininess="0.1" reflectance="0.1"/>
+
+    <material name="obj_Material.188" texture="obj_image0" shininess="0.032" />
+    <mesh name="obj_model_normalized_0_vis" file="robocasa/models/assets/objects/objaverse/jam/jam_2/visual/model_normalized_0.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_22._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_22.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_23._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_23.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_21._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_21.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_20._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_20.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_24._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_24.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_30._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_30.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_18._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_18.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_19._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_19.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_31._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_31.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_25._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_25.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_27._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_27.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_26._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_26.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_9._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_9.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_8._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_8.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_6._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_6.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_7._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_7.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_5._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_5.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_4._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_4.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_0._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_0.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_1._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_1.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_3._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_3.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_2._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_2.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_17._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_17.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_16._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_16.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_28._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_28.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_14._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_14.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_15._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_15.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_29._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_29.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_11._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_11.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_10._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_10.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_12._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_12.obj" scale="0.0675 0.0675 0.0675" />
+    <mesh name="obj_model_normalized_collision_13._coll" file="robocasa/models/assets/objects/objaverse/jam/jam_2/collision/model_normalized_collision_13.obj" scale="0.0675 0.0675 0.0675" />
+  </asset>
+
+  <worldbody>
+    <light pos="2 -2 2" dir="0.009999 0.009999 -0.9999" directional="true"
+           castshadow="false" ambient="0.3 0.3 0.3" diffuse="0.3 0.3 0.3"/>
+    <!-- Leave enough tile around the origin for the included Stretch model. -->
+    <geom name="kitchen_floor" type="box" pos="3.04 -3 -0.02" euler="0 0 1.57079632679"
+          size="3.5 3.5 0.02" material="kitchen_floor"/>
+
+    <body name="kitchen_counter" pos="2.2 -0.325 0.46">
+      <!-- Preserve the main countertop's footprint and 0.92 m surface height. -->
+      <geom name="counter_top" type="box" pos="0 0 0.445" size="1.5 0.325 0.015" material="counter_top"/>
+      <geom name="counter_base" type="box" pos="0 0.025 -0.015" size="1.49 0.29 0.445" material="counter_base"/>
+    </body>
+
+    <body name="obj_main" pos="3.0065522407339014 -0.29801775965239197 0.9575992751250001" quat="0.9924529 0.0 0.0 -0.12262625">
+      <!-- Lid marker: Stretch ArUco DICT_6X6_250, ID 100; black square 0.0500 m,
+           white backing 0.066666667 m. ID avoids Stretch robot/dock/floor markers.
+           Visual only, rigidly attached to the jar. See config/jam_jar_marker.yaml. -->
+      <geom name="jam_aruco_backing" type="box" pos="0 0 0.02785" size="0.0333333333 0.0333333333 0.0001" rgba="1 1 1 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r0_c0" type="box" pos="-0.021875 0.021875 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r0_c1" type="box" pos="-0.015625 0.021875 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r0_c2" type="box" pos="-0.009375 0.021875 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r0_c3" type="box" pos="-0.003125 0.021875 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r0_c4" type="box" pos="0.003125 0.021875 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r0_c5" type="box" pos="0.009375 0.021875 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r0_c6" type="box" pos="0.015625 0.021875 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r0_c7" type="box" pos="0.021875 0.021875 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r1_c0" type="box" pos="-0.021875 0.015625 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r1_c1" type="box" pos="-0.015625 0.015625 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r1_c3" type="box" pos="-0.003125 0.015625 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r1_c7" type="box" pos="0.021875 0.015625 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r2_c0" type="box" pos="-0.021875 0.009375 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r2_c3" type="box" pos="-0.003125 0.009375 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r2_c4" type="box" pos="0.003125 0.009375 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r2_c6" type="box" pos="0.015625 0.009375 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r2_c7" type="box" pos="0.021875 0.009375 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r3_c0" type="box" pos="-0.021875 0.003125 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r3_c1" type="box" pos="-0.015625 0.003125 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r3_c2" type="box" pos="-0.009375 0.003125 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r3_c5" type="box" pos="0.009375 0.003125 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r3_c6" type="box" pos="0.015625 0.003125 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r3_c7" type="box" pos="0.021875 0.003125 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r4_c0" type="box" pos="-0.021875 -0.003125 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r4_c4" type="box" pos="0.003125 -0.003125 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r4_c7" type="box" pos="0.021875 -0.003125 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r5_c0" type="box" pos="-0.021875 -0.009375 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r5_c1" type="box" pos="-0.015625 -0.009375 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r5_c4" type="box" pos="0.003125 -0.009375 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r5_c7" type="box" pos="0.021875 -0.009375 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r6_c0" type="box" pos="-0.021875 -0.015625 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r6_c7" type="box" pos="0.021875 -0.015625 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r7_c0" type="box" pos="-0.021875 -0.021875 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r7_c1" type="box" pos="-0.015625 -0.021875 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r7_c2" type="box" pos="-0.009375 -0.021875 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r7_c3" type="box" pos="-0.003125 -0.021875 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r7_c4" type="box" pos="0.003125 -0.021875 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r7_c5" type="box" pos="0.009375 -0.021875 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r7_c6" type="box" pos="0.015625 -0.021875 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <geom name="jam_aruco_r7_c7" type="box" pos="0.021875 -0.021875 0.028" size="0.003125 0.003125 5e-05" rgba="0 0 0 1" contype="0" conaffinity="0" mass="0" group="1" />
+      <joint name="obj_joint0" type="free" limited="false" actuatorfrclimited="false" damping="0.0005" />
+      <geom name="obj_g0" type="mesh" contype="0" conaffinity="0" group="1" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" material="obj_Material.188" mesh="obj_model_normalized_0_vis" />
+      <geom name="obj_g1" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_22._coll" />
+      <geom name="obj_g2" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_23._coll" />
+      <geom name="obj_g3" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_21._coll" />
+      <geom name="obj_g4" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_20._coll" />
+      <geom name="obj_g5" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_24._coll" />
+      <geom name="obj_g6" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_30._coll" />
+      <geom name="obj_g7" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_18._coll" />
+      <geom name="obj_g8" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_19._coll" />
+      <geom name="obj_g9" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_31._coll" />
+      <geom name="obj_g10" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_25._coll" />
+      <geom name="obj_g11" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_27._coll" />
+      <geom name="obj_g12" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_26._coll" />
+      <geom name="obj_g13" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_9._coll" />
+      <geom name="obj_g14" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_8._coll" />
+      <geom name="obj_g15" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_6._coll" />
+      <geom name="obj_g16" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_7._coll" />
+      <geom name="obj_g17" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_5._coll" />
+      <geom name="obj_g18" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_4._coll" />
+      <geom name="obj_g19" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_0._coll" />
+      <geom name="obj_g20" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_1._coll" />
+      <geom name="obj_g21" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_3._coll" />
+      <geom name="obj_g22" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_2._coll" />
+      <geom name="obj_g23" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_17._coll" />
+      <geom name="obj_g24" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_16._coll" />
+      <geom name="obj_g25" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_28._coll" />
+      <geom name="obj_g26" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_14._coll" />
+      <geom name="obj_g27" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_15._coll" />
+      <geom name="obj_g28" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_29._coll" />
+      <geom name="obj_g29" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_11._coll" />
+      <geom name="obj_g30" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_10._coll" />
+      <geom name="obj_g31" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_12._coll" />
+      <geom name="obj_g32" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="obj_model_normalized_collision_13._coll" />
+      <site name="obj_default_site" pos="0 0 0" size="0.0018" rgba="1 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>
