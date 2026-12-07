@@ -1,0 +1,38 @@
+<mujocoinclude>
+  <joint name="distr_counter_joint0" type="free" limited="false" actuatorfrclimited="false" damping="0.0005" />
+  <geom name="distr_counter_g0" type="mesh" contype="0" conaffinity="0" group="1" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" material="distr_counter_Black_plast" mesh="distr_counter_model_normalized_0_vis" />
+  <geom name="distr_counter_g1" type="mesh" contype="0" conaffinity="0" group="1" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" material="distr_counter_plastic_transp" mesh="distr_counter_model_normalized_1_vis" />
+  <geom name="distr_counter_g2" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_22._coll" />
+  <geom name="distr_counter_g3" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_23._coll" />
+  <geom name="distr_counter_g4" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_21._coll" />
+  <geom name="distr_counter_g5" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_20._coll" />
+  <geom name="distr_counter_g6" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_24._coll" />
+  <geom name="distr_counter_g7" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_30._coll" />
+  <geom name="distr_counter_g8" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_18._coll" />
+  <geom name="distr_counter_g9" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_19._coll" />
+  <geom name="distr_counter_g10" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_31._coll" />
+  <geom name="distr_counter_g11" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_25._coll" />
+  <geom name="distr_counter_g12" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_27._coll" />
+  <geom name="distr_counter_g13" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_26._coll" />
+  <geom name="distr_counter_g14" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_9._coll" />
+  <geom name="distr_counter_g15" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_8._coll" />
+  <geom name="distr_counter_g16" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_6._coll" />
+  <geom name="distr_counter_g17" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_7._coll" />
+  <geom name="distr_counter_g18" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_5._coll" />
+  <geom name="distr_counter_g19" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_4._coll" />
+  <geom name="distr_counter_g20" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_0._coll" />
+  <geom name="distr_counter_g21" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_1._coll" />
+  <geom name="distr_counter_g22" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_3._coll" />
+  <geom name="distr_counter_g23" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_2._coll" />
+  <geom name="distr_counter_g24" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_17._coll" />
+  <geom name="distr_counter_g25" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_16._coll" />
+  <geom name="distr_counter_g26" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_28._coll" />
+  <geom name="distr_counter_g27" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_14._coll" />
+  <geom name="distr_counter_g28" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_15._coll" />
+  <geom name="distr_counter_g29" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_29._coll" />
+  <geom name="distr_counter_g30" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_11._coll" />
+  <geom name="distr_counter_g31" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_10._coll" />
+  <geom name="distr_counter_g32" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_12._coll" />
+  <geom name="distr_counter_g33" type="mesh" friction="0.95 0.3 0.1" solref="0.001 2" solimp="0.998 0.998" density="100" rgba="0.8 0.8 0.8 0" mesh="distr_counter_model_normalized_collision_13._coll" />
+  <site name="distr_counter_default_site" pos="0 0 0" size="0.003" rgba="1 0 0 0" />
+</mujocoinclude>

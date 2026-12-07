@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-"""ROS Stretch driver for the packaged large-house MuJoCo scene."""
+"""ROS Stretch driver for the packaged large-house MuJoCo scenes."""
 
 import math
 import os
@@ -106,6 +106,25 @@ def _resolve_asset_path(path: str, scene_directory: Path) -> str:
     return str(scene_directory / path)
 
 
+def _read_scene_xml(scene_path: Path) -> ET.Element:
+    root = ET.parse(scene_path).getroot()
+    for element in root.iter():
+        for attribute in ("file", "assetdir"):
+            asset_path = element.get(attribute)
+            if asset_path:
+                element.set(attribute, _resolve_asset_path(asset_path, scene_path.parent))
+
+    # Expand packaged scene fragments so their asset paths are resolved too.
+    # MuJoCo handles the external Stretch model include itself.
+    for parent in list(root.iter()):
+        for index, element in reversed(list(enumerate(parent))):
+            if element.tag == "include":
+                include_path = Path(element.attrib["file"])
+                if include_path.parent == scene_path.parent:
+                    parent[index:index + 1] = _read_scene_xml(include_path)
+    return root
+
+
 def _apply_start_lift(model):
     """Override the lift only when requested by the launching process."""
     fraction = os.environ.get("CS685_START_LIFT_FRACTION")
@@ -134,22 +153,18 @@ def _apply_start_lift(model):
 
 
 def _load_large_house_model():
-    minimal = os.environ.get("CS685_LARGE_HOUSE_MINIMAL") == "true"
-    scene_filename = "large_house_minimal.xml" if minimal else "large_house.xml"
+    scene = os.environ.get("CS685_HOUSE_SCENE", "large_house")
+    if scene not in ("large_house", "new_large_house"):
+        raise ValueError(f"Unknown house scene: {scene}")
+    if scene == "large_house" and os.environ.get("CS685_LARGE_HOUSE_MINIMAL") == "true":
+        scene = "large_house_minimal"
     scene_path = (
         Path(get_package_share_directory(PACKAGE_NAME))
         / "casas"
         / "large_house"
-        / scene_filename
+        / f"{scene}.xml"
     )
-    root = ET.parse(scene_path).getroot()
-    for element in root.iter():
-        for attribute in ("file", "assetdir"):
-            asset_path = element.get(attribute)
-            if asset_path:
-                element.set(attribute, _resolve_asset_path(asset_path, scene_path.parent))
-
-    xml = ET.tostring(root, encoding="unicode")
+    xml = ET.tostring(_read_scene_xml(scene_path), encoding="unicode")
     model = mujoco.MjModel.from_xml_string(xml)
     base = model.body("base_link")
     joint_id = int(base.jntadr[0])

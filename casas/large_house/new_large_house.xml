@@ -1,0 +1,135 @@
+<mujoco model="new_large_house">
+  <include file="stretch_mujoco/models/stretch.xml" />
+  <compiler angle="radian" assetdir="stretch_mujoco/models/assets" />
+
+  <size njmax="5000" nconmax="5000" />
+
+  <visual>
+    <map znear="0.001" />
+  </visual>
+
+  <include file="large_house_kitchen.xml" />
+
+  <worldbody>
+    <!-- In the floor plan, world +X points down and +Y points right. -->
+    <!-- Original kitchen opening, now shared with the bedroom. -->
+    <geom name="apt_kitchen_south_west" type="box" pos="1.12 -6.08 1.2" size="1.12 0.05 1.2" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_kitchen_south_east" type="box" pos="4.96 -6.08 1.2" size="1.12 0.05 1.2" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_kitchen_bedroom_frame_left_jamb" type="box" pos="2.24 -6.08 1.025" size="0.0375 0.035 1.025" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_kitchen_bedroom_frame_right_jamb" type="box" pos="3.84 -6.08 1.025" size="0.0375 0.035 1.025" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_kitchen_bedroom_frame_header" type="box" pos="3.04 -6.08 2.0875" size="0.875 0.035 0.0375" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_kitchen_bedroom_lintel" type="box" pos="3.04 -6.08 2.2625" size="0.8 0.05 0.1375" material="apt_drywall" contype="1" conaffinity="1" />
+
+    <!-- New kitchen opening past the end of the cabinets. -->
+    <body name="wall_right_room_south" pos="6.1 -6.055 1.5">
+      <geom name="wall_right_room_g0_south" size="0.02 0.075 1.5" type="box" rgba="0.5 0 0 0" />
+      <geom name="wall_right_room_g0_vis_south" size="0.075 1.5 0.02" type="box" contype="0" conaffinity="0" group="1" mass="0" material="wall_right_room_wall_mat" quat="0.5 -0.5 -0.5 0.5" />
+    </body>
+    <body name="wall_right_room_north" pos="6.1 -2.22 1.5">
+      <geom name="wall_right_room_g0_north" size="0.02 2.26 1.5" type="box" rgba="0.5 0 0 0" />
+      <geom name="wall_right_room_g0_vis_north" size="2.26 1.5 0.02" type="box" contype="0" conaffinity="0" group="1" mass="0" material="wall_right_room_wall_mat" quat="0.5 -0.5 -0.5 0.5" />
+    </body>
+    <body name="wall_right_room_lintel" pos="6.1 -5.23 2.5625">
+      <geom name="wall_right_room_g0_lintel" size="0.02 0.75 0.4375" type="box" rgba="0.5 0 0 0" />
+      <geom name="wall_right_room_g0_vis_lintel" size="0.75 0.4375 0.02" type="box" contype="0" conaffinity="0" group="1" mass="0" material="wall_right_room_wall_mat" quat="0.5 -0.5 -0.5 0.5" />
+    </body>
+    <body name="wall_right_backing_room_south" pos="6.22 -6.055 1.38">
+      <geom name="wall_right_backing_room_g0_south" size="0.1 0.075 1.62" type="box" rgba="0.5 0 0 0" />
+      <geom name="wall_right_backing_room_g0_vis_south" size="0.075 1.62 0.1" type="box" contype="0" conaffinity="0" group="1" mass="0" material="wall_right_backing_room_wall_mat" quat="0.5 -0.5 -0.5 0.5" />
+    </body>
+    <body name="wall_right_backing_room_north" pos="6.22 -2.22 1.38">
+      <geom name="wall_right_backing_room_g0_north" size="0.1 2.26 1.62" type="box" rgba="0.5 0 0 0" />
+      <geom name="wall_right_backing_room_g0_vis_north" size="2.26 1.62 0.1" type="box" contype="0" conaffinity="0" group="1" mass="0" material="wall_right_backing_room_wall_mat" quat="0.5 -0.5 -0.5 0.5" />
+    </body>
+    <body name="wall_right_backing_room_lintel" pos="6.22 -5.23 2.5625">
+      <geom name="wall_right_backing_room_g0_lintel" size="0.1 0.75 0.4375" type="box" rgba="0.5 0 0 0" />
+      <geom name="wall_right_backing_room_g0_vis_lintel" size="0.75 0.4375 0.1" type="box" contype="0" conaffinity="0" group="1" mass="0" material="wall_right_backing_room_wall_mat" quat="0.5 -0.5 -0.5 0.5" />
+    </body>
+    <geom name="apt_kitchen_hall_frame_south_jamb" type="box" pos="6.2 -5.98 1.025" size="0.12 0.0375 1.025" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_kitchen_hall_frame_north_jamb" type="box" pos="6.2 -4.48 1.025" size="0.12 0.0375 1.025" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_kitchen_hall_frame_header" type="box" pos="6.2 -5.23 2.0875" size="0.12 0.825 0.0375" material="apt_trim" contype="0" conaffinity="0" />
+
+    <!-- Two-meter hallway connecting the kitchen and living room. -->
+    <geom name="apt_hall_floor" type="box" pos="7.1 -5.23 -0.02" size="0.98 0.75 0.02" material="apt_hardwood" contype="1" conaffinity="1" />
+    <geom name="apt_hall_south" type="box" pos="7.08 -5.98 1.2" size="1 0.05 1.2" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_hall_north" type="box" pos="7.08 -4.48 1.2" size="1 0.05 1.2" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_hall_south_baseboard" type="box" pos="7.08 -5.9175 0.05" size="1 0.0125 0.05" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_hall_north_baseboard" type="box" pos="7.08 -4.5425 0.05" size="1 0.0125 0.05" material="apt_trim" contype="0" conaffinity="0" />
+
+    <!-- Living room translated with its furnishings at their original headings. -->
+    <geom name="apt_living_floor" type="box" pos="11.83 -5.23 -0.02" size="3.75 3 0.02" material="apt_hardwood" contype="1" conaffinity="1" />
+    <geom name="apt_living_south_left" type="box" pos="9.255 -8.23 1.2" size="1.175 0.05 1.2" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_living_south_right" type="box" pos="14.405 -8.23 1.2" size="1.175 0.05 1.2" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_living_south_below" type="box" pos="11.83 -8.23 0.375" size="1.4 0.05 0.375" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_living_south_above" type="box" pos="11.83 -8.23 2.2" size="1.4 0.05 0.2" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_living_south_window_glass" type="box" pos="11.83 -8.23 1.375" size="1.325 0.012 0.55" material="apt_glass" contype="0" conaffinity="0" />
+    <geom name="apt_living_south_window_left_trim" type="box" pos="10.43 -8.23 1.375" size="0.0375 0.035 0.625" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_living_south_window_right_trim" type="box" pos="13.23 -8.23 1.375" size="0.0375 0.035 0.625" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_living_south_window_bottom_trim" type="box" pos="11.83 -8.23 0.75" size="1.4 0.035 0.0375" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_living_south_window_top_trim" type="box" pos="11.83 -8.23 2" size="1.4 0.035 0.0375" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_living_east" type="box" pos="15.58 -5.23 1.2" size="0.05 3 1.2" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_living_south_baseboard" type="box" pos="11.83 -8.1675 0.05" size="3.75 0.0125 0.05" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_living_east_baseboard" type="box" pos="15.5175 -5.23 0.05" size="0.0125 3 0.05" material="apt_trim" contype="0" conaffinity="0" />
+    <body name="apt_sofa" pos="13.18 -7.18 0" euler="0 0 3.14159">
+      <geom name="apt_sofa_visual" type="mesh" mesh="apt_sofa_mesh" pos="0 0 0" euler="0 0 0" contype="0" conaffinity="0" group="1" material="apt_fabric" />
+      <geom name="apt_sofa_collision" type="box" pos="0 0 0.48" size="1.4 0.48 0.48" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+    </body>
+    <body name="apt_coffee_table" pos="12.58 -4.98 0" euler="0 0 0">
+      <geom name="apt_coffee_table_visual" type="mesh" mesh="apt_coffee_table_mesh" pos="0 0 0" euler="0 0 0" contype="0" conaffinity="0" group="1" material="apt_wood" />
+      <!-- The collision surface meets the visible tabletop at 0.59 m. -->
+      <geom name="apt_coffee_table_collision" type="box" pos="0 0 0.295" size="0.725 0.41 0.295" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+    </body>
+    <body name="obj_main" pos="12.58 -4.98 0.618" quat="0.9924529 0.0 0.0 -0.12262625">
+      <include file="large_house_jam_jar.xml" />
+    </body>
+    <body name="apt_bookshelf" pos="8.3 -3.075 0" euler="0 0 1.5708">
+      <geom name="apt_bookshelf_back" type="box" pos="0 0.1575 0.95" size="0.675 0.0125 0.95" material="apt_wood" contype="1" conaffinity="1" />
+      <geom name="apt_bookshelf_left" type="box" pos="-0.6475 0 0.95" size="0.0275 0.17 0.95" material="apt_wood" contype="1" conaffinity="1" />
+      <geom name="apt_bookshelf_right" type="box" pos="0.6475 0 0.95" size="0.0275 0.17 0.95" material="apt_wood" contype="1" conaffinity="1" />
+      <geom name="apt_bookshelf_shelf_0" type="box" pos="0 0 0.0225" size="0.675 0.17 0.0225" material="apt_wood" contype="1" conaffinity="1" />
+      <geom name="apt_bookshelf_shelf_1" type="box" pos="0 0 0.48" size="0.675 0.17 0.0225" material="apt_wood" contype="1" conaffinity="1" />
+      <geom name="apt_bookshelf_shelf_2" type="box" pos="0 0 0.92" size="0.675 0.17 0.0225" material="apt_wood" contype="1" conaffinity="1" />
+      <geom name="apt_bookshelf_shelf_3" type="box" pos="0 0 1.36" size="0.675 0.17 0.0225" material="apt_wood" contype="1" conaffinity="1" />
+      <geom name="apt_bookshelf_shelf_4" type="box" pos="0 0 1.8775" size="0.675 0.17 0.0225" material="apt_wood" contype="1" conaffinity="1" />
+    </body>
+    <geom name="apt_living_rug" type="box" pos="12.53 -5.08 0.008" size="1.6 1.15 0.008" material="apt_carpet" contype="0" conaffinity="0" />
+    <geom name="apt_living_north" type="box" pos="11.83 -2.23 1.2" size="3.75 0.05 1.2" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_living_north_baseboard" type="box" pos="11.83 -2.2925 0.05" size="3.75 0.0125 0.05" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_living_west_south" type="box" pos="8.08 -7.105 1.2" size="0.05 1.125 1.2" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_living_west_north" type="box" pos="8.08 -3.355 1.2" size="0.05 1.125 1.2" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_living_west_lintel" type="box" pos="8.08 -5.23 2.2625" size="0.05 0.75 0.1375" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_living_west_baseboard_south" type="box" pos="8.1425 -7.105 0.05" size="0.0125 1.125 0.05" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_living_west_baseboard_north" type="box" pos="8.1425 -3.355 0.05" size="0.0125 1.125 0.05" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_living_frame_south_jamb" type="box" pos="8.08 -5.98 1.025" size="0.035 0.0375 1.025" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_living_frame_north_jamb" type="box" pos="8.08 -4.48 1.025" size="0.035 0.0375 1.025" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_living_frame_header" type="box" pos="8.08 -5.23 2.0875" size="0.035 0.825 0.0375" material="apt_trim" contype="0" conaffinity="0" />
+
+    <!-- Bedroom rotated to face the original kitchen opening. -->
+    <geom name="apt_bedroom_floor" type="box" pos="3.04 -8.16 -0.02" size="1.9 2.12 0.02" material="apt_carpet" contype="1" conaffinity="1" />
+    <geom name="apt_bedroom_south_left" type="box" pos="1.715 -10.28 1.2" size="0.575 0.05 1.2" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_bedroom_south_right" type="box" pos="4.365 -10.28 1.2" size="0.575 0.05 1.2" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_bedroom_south_below" type="box" pos="3.04 -10.28 0.4" size="0.75 0.05 0.4" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_bedroom_south_above" type="box" pos="3.04 -10.28 2.175" size="0.75 0.05 0.225" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_bedroom_south_window_glass" type="box" pos="3.04 -10.28 1.375" size="0.675 0.012 0.5" material="apt_glass" contype="0" conaffinity="0" />
+    <geom name="apt_bedroom_south_window_left_trim" type="box" pos="2.29 -10.28 1.375" size="0.0375 0.035 0.575" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_bedroom_south_window_right_trim" type="box" pos="3.79 -10.28 1.375" size="0.0375 0.035 0.575" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_bedroom_south_window_bottom_trim" type="box" pos="3.04 -10.28 0.8" size="0.75 0.035 0.0375" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_bedroom_south_window_top_trim" type="box" pos="3.04 -10.28 1.95" size="0.75 0.035 0.0375" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_bedroom_east" type="box" pos="4.94 -8.18 1.2" size="0.05 2.1 1.2" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_bedroom_west" type="box" pos="1.14 -8.18 1.2" size="0.05 2.1 1.2" material="apt_drywall" contype="1" conaffinity="1" />
+    <geom name="apt_bedroom_east_baseboard" type="box" pos="4.8775 -8.18 0.05" size="0.0125 2.1 0.05" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_bedroom_west_baseboard" type="box" pos="1.2025 -8.18 0.05" size="0.0125 2.1 0.05" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_bedroom_south_baseboard" type="box" pos="3.04 -10.2175 0.05" size="1.9 0.0125 0.05" material="apt_trim" contype="0" conaffinity="0" />
+    <body name="apt_bed" pos="3.04 -9.03 0" euler="0 0 -1.57079632679">
+      <geom name="apt_bed_frame_visual" type="mesh" mesh="apt_bed_frame_mesh" pos="0 0 0" euler="0 0 0" contype="0" conaffinity="0" group="1" material="apt_wood" />
+      <geom name="apt_mattress_visual" type="mesh" mesh="apt_mattress_mesh" pos="0 0 0" euler="0 0 0" contype="0" conaffinity="0" group="1" material="apt_bedding" />
+      <geom name="apt_bed_collision" type="box" pos="0 0 0.36" size="1.08 0.83 0.36" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+    </body>
+    <geom name="apt_nightstand" type="box" pos="4.39 -9.63 0.35" size="0.3 0.3 0.35" material="apt_wood" contype="1" conaffinity="1" />
+    <body name="distr_counter_main" pos="4.39 -9.63 0.802" quat="0.9885297 0.0 0.0 -0.15102656">
+      <include file="large_house_water_bottle.xml" />
+    </body>
+    <geom name="apt_bedroom_north_baseboard_left" type="box" pos="1.69 -6.1425 0.05" size="0.55 0.0125 0.05" material="apt_trim" contype="0" conaffinity="0" />
+    <geom name="apt_bedroom_north_baseboard_right" type="box" pos="4.39 -6.1425 0.05" size="0.55 0.0125 0.05" material="apt_trim" contype="0" conaffinity="0" />
+  </worldbody>
+</mujoco>
